@@ -1,0 +1,186 @@
+<!doctype html>
+<html>
+<html lang="en"></html>
+<head>
+
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="Style.css?v=2">
+	
+  <style>
+    .overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(255, 255, 255, 0.5);
+      z-index: 999;
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background-color: white;
+      color: black;
+      padding: 30px;
+      max-width: 600px;
+      width: 90%;
+      z-index: 1000;
+      display: none;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      border-radius: 8px;
+      font-family: "Inter", sans-serif;
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 24px;
+      cursor: pointer;
+    }
+    
+  </style>
+  
+</head>
+
+<body>
+
+<!-- Navigation arrows -->
+<div class="page-nav">
+<button class="btn next" data-tooltip="Next">&gt;</button>
+<button class="btn prev" data-tooltip="Back">&lt;</button>
+</div>
+
+<!-- Page Progress Bar -->
+<div class="progress-container">
+  <div class="progress-bar"></div>
+</div>
+
+<header class="sticky-header">
+ <div class="header-left">
+  <div class="name">
+    <span id="aboutBtn" class="menu-toggle" data-tooltip="About me">
+      <img id="aboutIcon" src="Images/AboutI4.png" alt="PavelLogo" />
+    </span>
+  </div>
+</div>
+
+  <div class="header-center">
+    <h1 id="carousel-title">PXP Website</h1>
+  </div>
+
+ <div class="header-right">
+  <div class="nav-buttons">
+    <div class="menu-wrapper">
+      <span id="menuBtn" class="menu-toggle" data-tooltip="Projects"><img id="menuIcon" src="Images/Choose.png" class="Choose"></span>
+    </div>
+  </div>
+</div>
+</header>
+
+<!-- Popup Modal Menu -->
+<div id="menuOverlay" class="menu-overlay hidden">
+  <div id="menuPopup" class="menu-popup">
+    <div class="project-grid">
+      <button class="project-thumb" onclick="window.location.href='/simely-oy'">
+        <img src="Images/SimeliMenuPic.webp" loading="lazy" class="img-button">
+        <span>Website for Simeli Oy</span>
+      </button>
+      <button class="project-thumb" onclick="window.location.href='/hoitola-helsinki'">
+        <img src="Images/HoitolaMenuPic.webp" loading="lazy" class="img-button">
+        <span>Website for Hoitola Helsinki</span>
+      </button>
+      <button class="project-thumb" onclick="window.location.href='/jh-ompelimo'">
+        <img src="Images/JHMenuPic.webp" loading="lazy" class="img-button">
+        <span>Website for J-H Ompelimo</span>
+      </button>
+      <button class="project-thumb" onclick="window.location.href='/pxp'">
+        <img src="Images/pxpMenuPic.webp" loading="lazy" class="img-button">
+        <span>PXP Website</span>
+      </button>
+      <button class="project-thumb" onclick="window.location.href='/malinovka'">
+        <img src="Images/MalinovkaMenuPic.webp" loading="lazy" class="img-button">
+        <span>Design for Malinovka</span>
+      </button>
+      <button class="project-thumb" onclick="window.location.href='/decibel'">
+        <img src="Images/DecibelMenuPic.webp" loading="lazy" class="img-button">
+        <span>Branding for Decibel studio</span>
+      </button>
+      <button class="project-thumb" onclick="window.location.href='/marmeladych'">
+        <img src="Images/MarmMenuPic.webp" loading="lazy" class="img-button">
+        <span>Branding for Marmeladych</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- About Me Modal Menu -->
+<div id="aboutOverlay" class="menu-overlay hidden">
+  <div id="aboutPopup" class="menu-popup">
+    <div class="about-content">
+      <div class="about-text">
+        <span id="aboutTextContent" class="about-item">I am Pavel Pchelintsev, a web designer and developer focused on modern UX/UI practices. <br>
+My Advertising degree taught me how to attract  attention, build visual identities, and make design decisions based on research. <br>
+My Web Development degree enables me to create refined digital experiences that remove friction and make communication between the brand and a customer effortless.</span><br>
+        <span id="copyEmail" class="about-item">+358 41 723 5102</span><br>
+        <span id="emailText" class="about-item">pavel.pchelintsev1@outlook.com</span><br>
+        <span id="cvText" class="about-item"><a href="Pavel Pchelintsev.pdf" target="_blank">CV</a></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <div class="content"></div>
+  <div class="glow"></div>
+
+  <!-- Project Content -->
+  <div class="project-content">
+<section class="carousel-slide" data-title="PXP Website">
+     <div class="slide-hero">
+			
+<img src="Images/pxp2.png" class="together">
+		
+<div class="scroll-arrow">
+  <span>v</span> 
+</div>
+</div>
+
+<div class="expertise-section">
+  <h3>Expertise used</h3>
+  <div class="expertise-container">
+    <div class="expertise-box">UX/UI design</div>
+    <div class="expertise-box">Frontend development</div>
+	<div class="expertise-box">Graphic design</div>
+  </div>
+</div>
+	
+<paragraph class="paragraph">
+<h3>About</h3>
+<p>Design is not how it looks and feels, design is how it works. “PXP” as a name is symmetrical, minimal and subtle - which continues the design language of the website. 
+P XP - is Pavel’s Experience, a portfolio that shows my experience. Two symmetrical letters P also represent me as Pavel Pchelintsev. I’m proud to pack as much meaning in just three letters. As my website focuses on content first, the navigation is minimal and mostly consists just of back and forth buttons to switch between projects. These buttons crossed together form X - that’s tactile and visual metaphor that UI is the center of brand’s identity. The main idea of the website was to not make my branding clash with customers’ branding displayed on the page. So my branding is not visible - it’s felt, which gives 100% of the stage to projects. </p>
+</paragraph>
+	
+	<div class="paragraph">	
+ <h3>Content first</h3>
+	<p>I went through tens of personal portfolios to review how information is presented and what can be improved to simplify the navigation, so it would be easier for people to learn about me and my work. I was meticulously refining and getting rid of anything that wouldn’t add to the experience. What you’re seeing now is distilled clutter free interaction, that I hope you’re enjoying.</p> 
+		</div>
+	
+	<div class="paragraph">	
+		<h3>Up to date UX/UI practices</h3>
+	<p>Website feels like it’s living and breathing, without making animations take away attention from the content. Soft reveals and staggered delays make it come to live, while allowing user to skim through the text, without being overwhelmed with movement. Titles in the header update based on what user does at the moment, providing context. Navigation supports swiping on mobile or trackpad, so user can breeze through the content with making zero clicks.</p> 
+	</div>
+	
+
+	
+	</section>
+  </div>
+
+<script src="/navigation-map.js"></script>
+<script src="/PavelSite.js"></script>
+</body>
+</html>
