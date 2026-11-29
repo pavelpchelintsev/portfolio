@@ -42,7 +42,7 @@ function getCurrentProjectId() {
   if (projectIds[noExt] !== undefined) return projectIds[noExt];
 
   // Nothing matched → we're on the index → homepage is PXP
-  return projectIds['pxp'];
+  return projectIds['simely-oy'];
 }
 	
 	
