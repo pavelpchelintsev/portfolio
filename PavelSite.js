@@ -52,7 +52,7 @@ function navigateTo(page) {
   var cleanPage = page.replace(/\.html$/, '');
   // Resolve against current directory, so it works on any subpath or custom domain
   var baseUrl = new URL('.', window.location.href).href;
-  if (cleanPage === 'pxp' || cleanPage === 'index') {
+  if (cleanPage === 'simely-oy' || cleanPage === 'index') {
     window.location.href = baseUrl;      // e.g. /portfolio/
   } else {
     window.location.href = baseUrl + cleanPage;
