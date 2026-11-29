@@ -61,11 +61,13 @@ function getCurrentProjectId() {
 
 function navigateTo(page) {
   if (!page) return;
-  var cleanPage = page.replace('.html', '');
-  if (cleanPage === 'pxp'  cleanPage === 'index'  cleanPage === '/') {
-    window.location.href = '/';
+  var cleanPage = page.replace(/\.html$/, '');
+  // Resolve against current directory, so it works on any subpath or custom domain
+  var baseUrl = new URL('.', window.location.href).href;
+  if (cleanPage === 'pxp' || cleanPage === 'index') {
+    window.location.href = baseUrl;      // e.g. /portfolio/
   } else {
-    window.location.href = '/' + cleanPage;
+    window.location.href = baseUrl + cleanPage;
   }
 }
 
