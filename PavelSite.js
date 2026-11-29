@@ -29,32 +29,20 @@ document.addEventListener("DOMContentLoaded", function () {
   // === Get current project ID (CLEAN URL FIX) ===
 function getCurrentProjectId() {
   if (typeof projectIds === 'undefined') return null;
-  
-  // Get current path and clean it
+
   var path = window.location.pathname.replace(/^\/|\/$/g, '');
-  if (path === '') path = 'pxp'; // default project
-  
-  console.log('Looking for project:', path); // Debug
-  
-  // First try exact match (clean URL)
-  var id = projectIds[path];
-  
-  // If not found, try without .html extension
-  if (id === undefined && path.endsWith('.html')) {
-    var cleanPath = path.replace('.html', '');
-    id = projectIds[cleanPath];
-    console.log('Trying without .html:', cleanPath, 'found:', id);
-  }
-  
-  // If still not found, try adding .html extension
-  if (id === undefined && !path.endsWith('.html')) {
-    var htmlPath = path + '.html';
-    id = projectIds[htmlPath];
-    console.log('Trying with .html:', htmlPath, 'found:', id);
-  }
-  
-  console.log('Final project ID:', id);
-  return id !== undefined ? id : null;
+  var segments = path.split('/').filter(Boolean);
+  var last = segments[segments.length - 1] || '';
+
+  // Try last URL segment (works with /portfolio/simely-oy, /simely-oy, /simely-oy.html)
+  if (projectIds[last] !== undefined) return projectIds[last];
+
+  // Try stripping .html
+  var noExt = last.replace(/\.html$/, '');
+  if (projectIds[noExt] !== undefined) return projectIds[noExt];
+
+  // Nothing matched → we're on the index → homepage is PXP
+  return projectIds['pxp'];
 }
 	
 	
