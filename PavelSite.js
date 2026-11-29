@@ -32,7 +32,7 @@ function getCurrentProjectId() {
   
   // Get current path and clean it
   var path = window.location.pathname.replace(/^\/|\/$/g, '');
-  if (path === '') path = 'simely-oy'; // default project
+  if (path === '') path = 'pxp'; // default project
   
   console.log('Looking for project:', path); // Debug
   
@@ -61,9 +61,12 @@ function getCurrentProjectId() {
 
 function navigateTo(page) {
   if (!page) return;
-  // Remove .html extension if present and navigate to clean URL
   var cleanPage = page.replace('.html', '');
-  window.location.href = "/" + cleanPage;
+  if (cleanPage === 'pxp'  cleanPage === 'index'  cleanPage === '/') {
+    window.location.href = '/';
+  } else {
+    window.location.href = '/' + cleanPage;
+  }
 }
 
   function getCurrentProjectNav() {
